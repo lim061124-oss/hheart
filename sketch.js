@@ -30,3 +30,15 @@ function draw() {
   text("click to play", width / 2, 20);
   text("decay " + round(randomTime, 2), width / 2, 40);
 }
+
+function playHeartbeat() {
+  noise.start();
+  randomTime = random(0.1,0.5);
+  reverb.set(randomTime);
+  env.play();
+
+  let burst = createVector(0,-2);
+  for(let sys of systems){
+    sys.addForce(burst);
+  }
+}
