@@ -26,8 +26,17 @@ function playSound() {
 }
 
 function draw() {
-  background(220);
-  text("click to play", width / 2, 20);
+  background(30,0,0);
+
+  let gravity = createVector(0, 0.05);
+
+  for (let sys of systems){
+    sys.addParticle();
+    sys.addForce(gravity);
+    sys.run();
+  }
+
+  text("click to beat", width / 2, 20);
   text("decay " + round(randomTime, 2), width / 2, 40);
 }
 
